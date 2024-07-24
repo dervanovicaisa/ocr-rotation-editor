@@ -1,0 +1,159 @@
+<div class="card modal-rotate prevent-select">
+  <div class="card-header">
+    <div class="d-flex align-items-center justify-content-between col-12 px-2">
+      <div>
+        <h6 class="card-subtitle mt-1 text-muted">
+          PAGES: {{ currNo + "/" + noOfPages }}
+        </h6>
+      </div>
+      <div *ngIf="noOfPages > 1" class="d-flex">
+        <div class="d-flex align-items-center flex-column">
+          <img
+            src="./assets/icons/left-icon.svg"
+            alt="left"
+            class="p-2 svg-icons"
+            (click)="prevSlide()"
+            [disabled]="prev === 0"
+            [ngbTooltip]="prev === 0 ? '' : 'prev'"
+          />
+        </div>
+        <div class="d-flex align-items-center flex-column">
+          <img
+            src="./assets/icons/right-icon.svg"
+            alt="right"
+            class="p-2 svg-icons"
+            (click)="nextSlide()"
+            [disabled]="next === noOfPages"
+            [ngbTooltip]="next === 0 ? '' : 'next'"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <div class="bg-whitesmoke">
+      <div #dashedBg class="dashed-bg">
+        <div #main style="width: 100%; height: 100%" class="d-flex flex-column">
+          <div
+            #pointer
+            class="pointer"
+            (domChange)="onDomChange($event, currNo)"
+            (mousemove)="handleMouseMove($event)"
+            (mouseenter)="handleMouseEnter()"
+            (mouseleave)="handleMouseLeave()"
+          >
+            <img
+              #marker
+              [src]="src"
+              (load)="onLoad($event)"
+              (error)="onError($event)"
+              class="responsive rot-img"
+              [ngClass]="{
+                'd-none': isLoaded === true,
+                'd-block': isLoaded === false
+              }"
+            />
+            <div *ngIf="isLoaded" class="d-flex m-auto">
+              <lib-loader></lib-loader>
+            </div>
+          </div>
+          <div class="overlay-container" #overlayContainer>
+            <div
+              id="mouse-overlay"
+              #mouseOverlay
+              [ngClass]="{ 'd-block': hideElements === 'block' }"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer">
+    <div class="row">
+      <div class="col col-lg-12">
+        <p class="rot-footer-help">
+          <i class="bi bi-info-circle"></i> Use scroller to change angle or
+          enter in input.
+        </p>
+        <div class="wrap mt-5">
+          <span class="yellow-number value-field min">-360</span>
+          <input
+            step="1"
+            id="range"
+            type="range"
+            min="-360"
+            max="360"
+            [value]="0"
+            #range
+            (input)="handleMouseMoveRange($event)"
+          />
+          <span
+            [ngClass]="range.value === 360 ? 'yellow-number' : 'white-number'"
+            class="value-field max"
+          >
+            360
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="row col-12 align-items-center justify-content-center pt-4 pb-3 m-0"
+    >
+      <div class="col-lg-3">
+        <div class="d-flex">
+          <button
+            type="button"
+            ngbTooltip="Rotate left"
+            class="btn-circle btn btn-sm shadow-tini-blue btn-classic btn-light mr-1"
+            (click)="rotateR($event)"
+          >
+            <img src="../lib/assets/rotate-left.svg" />
+          </button>
+          <button
+            type="button"
+            ngbTooltip="Rotate right"
+            class="btn-circle btn btn-sm shadow-tini-blue btn-classic btn-light"
+            (click)="rotateL($event)"
+          >
+            <img src="../lib/assets/rotate-right.svg" />
+          </button>
+        </div>
+      </div>
+      <div class="col">
+        <input
+          type="number"
+          class="form-control degree-input text-center w-50 text-small mx-auto"
+          placeholder="degree"
+          name="degree"
+          [value]="r"
+          (input)="handleInput($event)"
+          pattern="\d*"
+          maxlength="3"
+          min="-360"
+          max="360"
+          (keypress)="onKeyPressHandle($event)"
+          #numberDegree
+        />
+      </div>
+      <div
+        class="col-lg-4 text-end d-flex justify-content-end align-items-center"
+      >
+        <button
+          type="button"
+          class="btn-circle btn btn-sm shadow-tini-blue btn-classic btn-light mr-1"
+          (click)="close()"
+        >
+          <i class="bi bi-x"></i>
+        </button>
+        <button
+          type="button"
+          class="btn-circle btn btn-sm shadow-tini-blue btn-success"
+          (click)="handleOnSave()"
+          [disabled]="pdfRotateService.images.length === 0"
+        >
+          <i class="bi bi-check-lg text-light"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
