@@ -1,4 +1,5 @@
 <section
+  #editor
   class="ocr-rot-editor"
   tabindex="0"
   [attr.aria-label]="text().editorLabel"
@@ -6,36 +7,30 @@
 >
   <header class="ocr-rot-editor__header">
     <div class="ocr-rot-editor__heading">
-      <p class="ocr-rot-editor__eyebrow">{{ text().eyebrow }}</p>
       <h2>{{ text().title }}</h2>
+      <p class="ocr-rot-editor__subtitle">{{ text().eyebrow }} · {{ state.pages().length }} {{ text().pages || text().page }}</p>
     </div>
     @if (state.pages().length > 0) {
       <div class="ocr-rot-editor__page-navigation">
-        <p aria-live="polite">
-          {{ text().page }} {{ state.activeIndex() + 1 }}
-          {{ text().of }} {{ state.pages().length }}
-        </p>
         <button
+          matIconButton
           type="button"
-          class="ocr-rot-icon-button"
           [attr.aria-label]="text().previousPage"
+          [matTooltip]="text().previousPage + ' ['"
           [disabled]="state.activeIndex() <= 0"
           (click)="selectAdjacentPage(-1)"
         >
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="m12.5 4-6 6 6 6" />
-          </svg>
+          <mat-icon svgIcon="ocr-rotation:previous" />
         </button>
         <button
+          matIconButton
           type="button"
-          class="ocr-rot-icon-button"
           [attr.aria-label]="text().nextPage"
+          [matTooltip]="text().nextPage + ' ]'"
           [disabled]="state.activeIndex() < 0 || state.activeIndex() >= state.pages().length - 1"
           (click)="selectAdjacentPage(1)"
         >
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="m7.5 4 6 6-6 6" />
-          </svg>
+          <mat-icon svgIcon="ocr-rotation:next" />
         </button>
       </div>
     }
@@ -50,40 +45,113 @@
     />
 
     <div class="ocr-rot-editor__stage">
+      <div class="ocr-rot-editor__stage-header">
+        @if (activePage()) {
+          <span class="ocr-rot-editor__page-indicator">
+            {{ text().page }} {{ state.activeIndex() + 1 }}
+            {{ text().of }} {{ state.pages().length }}
+          </span>
+        }
+        <div class="ocr-rot-editor__stage-toolbar">
+          <button
+            #orientationTrigger
+            matButton
+            type="button"
+            class="ocr-rot-editor__orientation-trigger"
+            [disabled]="!activePage()"
+            [cdkMenuTriggerFor]="orientationMenu"
+            (cdkMenuOpened)="syncMenuTheme(editor)"
+            (cdkMenuClosed)="orientationTrigger.focus()"
+          >
+            {{ text().orientation }}
+            @if (activePageModified()) {
+              <span class="ocr-rot-editor__modified-dot" aria-hidden="true"></span>
+            }
+            <mat-icon iconPositionEnd svgIcon="ocr-rotation:expand" />
+          </button>
+          <ng-template #orientationMenu>
+            <ocr-rotation-orientation-buttons
+              [popup]="true"
+              [style.color-scheme]="menuTheme().colorScheme"
+              [style.--ocr-rot-color-surface]="menuTheme().surface"
+              [style.--ocr-rot-color-control]="menuTheme().control"
+              [style.--ocr-rot-color-text]="menuTheme().text"
+              [style.--ocr-rot-color-border]="menuTheme().border"
+              [style.--ocr-rot-color-focus]="menuTheme().focus"
+              [style.--ocr-rot-color-shadow]="menuTheme().shadow"
+              [style.--ocr-rot-space-1]="menuTheme().spacing"
+              [style.--ocr-rot-radius-md]="menuTheme().radius"
+              [style.--ocr-rot-border-width]="menuTheme().borderWidth"
+              [style.--ocr-rot-focus-width]="menuTheme().focusWidth"
+              [style.--ocr-rot-focus-offset]="menuTheme().focusOffset"
+              [style.--ocr-rot-shadow-y]="menuTheme().shadowY"
+              [style.--ocr-rot-shadow-blur]="menuTheme().shadowBlur"
+              (rotate)="onOrientationChange($event)"
+            />
+          </ng-template>
+          @if (autoDetect()) {
+            <button
+              matIconButton
+              type="button"
+              class="ocr-rot-editor__auto-correct"
+              [attr.aria-label]="detecting() ? text().correcting : text().automaticCorrection"
+              [matTooltip]="detecting() ? text().correcting : text().automaticCorrection"
+              [disabled]="detecting() || !activePage()"
+              (click)="runAutoCorrection()"
+            >
+              @if (detecting()) {
+                <mat-spinner diameter="18" [attr.aria-label]="text().correcting" />
+              } @else {
+                <mat-icon svgIcon="ocr-rotation:straighten" />
+              }
+            </button>
+          }
+        </div>
+      </div>
       @if (activePage(); as page) {
-        <p class="ocr-rot-editor__guide-hint">{{ text().guideDescription }}</p>
         <ocr-rotation-stage
           [src]="page.resolvedSrc"
           [alt]="text().pageAlt + ' ' + (state.activeIndex() + 1)"
           [rotation]="page.rotation"
           [guides]="showGuides()"
         />
+        <div class="ocr-rot-editor__telemetry">
+          <span [matTooltip]="text().keyboardShortcuts">{{ text().exactAngle }}: {{ page.rotation.toFixed(1) }}°</span>
+        </div>
       } @else {
         <ocr-rotation-stage [guides]="showGuides()" />
       }
     </div>
   </div>
 
-  <section class="ocr-rot-editor__controls" [attr.aria-label]="text().orientation">
-    <div class="ocr-rot-editor__control-block">
-      <div class="ocr-rot-editor__control-heading">
-        <div>
-          <h3>{{ text().orientation }}</h3>
-        </div>
-        <ocr-rotation-orientation-buttons
-          [disabled]="!activePage()"
-          (rotate)="onOrientationChange($event)"
-        />
-      </div>
-    </div>
-
+  <section class="ocr-rot-editor__controls" [attr.aria-label]="text().fineTilt">
     <div class="ocr-rot-editor__control-block ocr-rot-editor__fine-control">
       <div class="ocr-rot-editor__control-heading">
-        <div>
-          <h3>{{ text().fineTilt }}</h3>
-          <p>{{ text().fineTiltHint }}</p>
-        </div>
-        <output>{{ fineAngle().toFixed(1) }}°</output>
+        <h3>{{ text().fineTilt }}</h3>
+        <mat-form-field class="ocr-rot-editor__exact-input" appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ text().exactAngle }}</mat-label>
+          <input
+            matInput
+            [id]="instanceId + '-exact'"
+            type="number"
+            [min]="-config.fineRange"
+            [max]="config.fineRange"
+            [disabled]="!activePage()"
+            [step]="config.step"
+            [value]="fineAngle()"
+            (change)="onExactAngleChange($event)"
+          />
+          <span matTextSuffix aria-hidden="true">°</span>
+        </mat-form-field>
+        @if (activePage()) {
+          <button matIconButton type="button" class="ocr-rot-editor__guides"
+            [attr.aria-label]="showGuides() ? text().hideGuides : text().showGuides"
+            [attr.aria-pressed]="showGuides()"
+            [matTooltip]="showGuides() ? text().hideGuides : text().showGuides"
+            (click)="showGuides.set(!showGuides())">
+            <mat-icon svgIcon="ocr-rotation:guides" />
+          </button>
+        }
       </div>
       <ocr-rotation-angle-ruler
         [value]="fineAngle()"
@@ -93,58 +161,6 @@
         [disabled]="!activePage()"
         (valueChange)="onFineAngleChange($event)"
       />
-      <div class="ocr-rot-editor__fine-limits" aria-hidden="true">
-        <span>{{ -config.fineRange }}°</span>
-        <span>0°</span>
-        <span>{{ config.fineRange }}°</span>
-      </div>
-    </div>
-
-    <div class="ocr-rot-editor__extra-controls">
-      <label [attr.for]="instanceId + '-exact'">{{ text().exactAngle }}</label>
-      <div class="ocr-rot-editor__exact-input">
-        <input
-          [id]="instanceId + '-exact'"
-          type="number"
-          min="-360"
-          max="360"
-          [disabled]="!activePage()"
-          [step]="config.step"
-          [value]="activePage()?.rotation ?? 0"
-          (change)="onExactAngleChange($event)"
-        />
-        <span aria-hidden="true">°</span>
-      </div>
-      <button
-        type="button"
-        class="ocr-rot-button ocr-rot-button--secondary"
-        [disabled]="!activePage() || activePage()?.rotation === activePage()?.originalRotation"
-        (click)="resetCurrentPage()"
-      >
-        {{ text().reset }}
-      </button>
-      <button
-        type="button"
-        class="ocr-rot-button ocr-rot-button--secondary"
-        [attr.aria-label]="showGuides() ? text().hideGuides : text().showGuides"
-        [attr.aria-pressed]="showGuides()"
-        (click)="showGuides.update((visible) => !visible)"
-      >
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M2 5h16M2 10h16M2 15h16" />
-        </svg>
-        {{ showGuides() ? text().hideGuides : text().showGuides }}
-      </button>
-      @if (autoDetect()) {
-        <button
-          type="button"
-          class="ocr-rot-button ocr-rot-button--secondary ocr-rot-editor__auto-correct"
-          [disabled]="detecting() || !activePage()"
-          (click)="runAutoCorrection()"
-        >
-          {{ detecting() ? text().correcting : text().automaticCorrection }}
-        </button>
-      }
     </div>
 
     @if (detectionError()) {
@@ -155,10 +171,20 @@
   <footer class="ocr-rot-editor__footer">
     <div class="ocr-rot-editor__status">
       <p aria-live="polite">{{ status() }}</p>
-      <span>{{ text().keyboardShortcuts }}</span>
     </div>
     <div class="ocr-rot-editor__actions">
       <button
+        matButton
+        type="button"
+        class="ocr-rot-editor__reset"
+        [disabled]="!activePageModified()"
+        (click)="resetCurrentPage()"
+      >
+        <mat-icon svgIcon="ocr-rotation:reset" />
+        {{ text().reset }}
+      </button>
+      <button
+        matButton
         type="button"
         class="ocr-rot-button ocr-rot-button--secondary"
         (click)="closed.emit()"
@@ -166,15 +192,13 @@
         {{ text().close }}
       </button>
       <button
+        matButton="filled"
         type="button"
         class="ocr-rot-button ocr-rot-button--primary"
         [disabled]="!canApply()"
         (click)="applyChanges()"
       >
         {{ text().applyAndRunOcr }}
-        @if (state.modifiedCount() > 0) {
-          <span class="ocr-rot-editor__change-count">{{ state.modifiedCount() }}</span>
-        }
       </button>
     </div>
   </footer>

@@ -38,7 +38,7 @@ export function splitRotation(
   const orientation = Math.round(normalized / 90) * 90;
   return {
     orientation,
-    fine: clampFineAngle(normalized - orientation, fineRange),
+    fine: clampFineAngle(Number((normalized - orientation).toFixed(10)), fineRange),
   };
 }
 

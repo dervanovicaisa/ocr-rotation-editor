@@ -1,51 +1,49 @@
 :host {
   display: block;
-  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
-.ocr-rot-orientation-buttons {
+[cdkMenu],
+[role="group"] {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--ocr-rot-space-2);
+  --mat-icon-button-icon-color: var(--ocr-rot-color-text, var(--ocr-rot-default-color-text, CanvasText));
 }
 
-.ocr-rot-orientation-buttons button {
-  display: inline-flex;
-  min-block-size: var(--ocr-rot-size-control);
-  align-items: center;
-  justify-content: center;
-  gap: var(--ocr-rot-space-2);
-  padding-inline: var(--ocr-rot-space-3);
-  border: var(--ocr-rot-border-width) solid var(--ocr-rot-color-border);
-  border-radius: var(--ocr-rot-radius-sm);
-  background: var(--ocr-rot-color-control);
-  color: var(--ocr-rot-color-text);
-  font: inherit;
-  font-size: var(--ocr-rot-font-size-sm);
-  cursor: pointer;
+.ocr-rot-orientation--popup {
+  flex-direction: column;
+  align-items: stretch;
+  --mat-button-text-label-text-color: var(--ocr-rot-color-text, var(--ocr-rot-default-color-text, CanvasText));
+  --mat-button-text-container-shape: var(--ocr-rot-radius-md, 0.375rem);
+  padding: var(--ocr-rot-space-1, 0.25rem);
+  border: var(--ocr-rot-border-width, 1px) solid var(--ocr-rot-color-border, var(--ocr-rot-default-color-border, CanvasText));
+  border-radius: var(--ocr-rot-radius-md, 0.375rem);
+  background: var(--ocr-rot-color-surface, var(--ocr-rot-default-color-surface, Canvas));
+  box-shadow: 0 var(--ocr-rot-shadow-y, 0.5rem) var(--ocr-rot-shadow-blur, 1rem)
+    color-mix(in srgb, var(--ocr-rot-color-shadow, var(--ocr-rot-default-color-shadow, CanvasText)) 20%, transparent);
 }
 
-.ocr-rot-orientation-buttons button:hover {
-  border-color: var(--ocr-rot-color-accent);
-  background: var(--ocr-rot-color-control-hover);
+.ocr-rot-orientation--popup button {
+  justify-content: flex-start;
 }
 
-.ocr-rot-orientation-buttons button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+button {
+  --mat-icon-button-state-layer-size: 2.25rem;
+  --mat-icon-button-touch-target-display: none;
+  --mat-icon-button-icon-size: 1.25rem;
 }
 
-.ocr-rot-orientation-buttons button:focus-visible {
-  outline: var(--ocr-rot-focus-width) solid var(--ocr-rot-color-focus);
-  outline-offset: var(--ocr-rot-focus-offset);
+button mat-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  min-block-size: 0;
+  line-height: 1;
 }
 
-.ocr-rot-orientation-buttons svg {
-  inline-size: var(--ocr-rot-size-icon);
-  block-size: var(--ocr-rot-size-icon);
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.6;
+button:not(:disabled):hover {
+  background: var(--ocr-rot-color-control, var(--ocr-rot-default-color-control, Canvas));
+}
+
+button:focus-visible {
+  outline: var(--ocr-rot-focus-width, 3px) solid var(--ocr-rot-color-focus, var(--ocr-rot-default-color-focus, CanvasText));
+  outline-offset: var(--ocr-rot-focus-offset, 2px);
 }

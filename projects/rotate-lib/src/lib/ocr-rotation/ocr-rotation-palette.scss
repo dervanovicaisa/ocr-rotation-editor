@@ -1,0 +1,20 @@
+@use '@angular/material' as mat;
+
+@mixin colors() {
+  @include mat.theme-overrides((
+    primary: light-dark(#1e6f4a, #34a872),
+    on-primary: light-dark(#ffffff, #101311),
+    primary-container: light-dark(#e3f2eb, #19382b),
+    on-primary-container: light-dark(#171a17, #eef2ee),
+    surface: light-dark(#f3f4f1, #101311),
+    surface-container-lowest: light-dark(#eceee8, #141815),
+    surface-container-low: light-dark(#f3f4f1, #181c19),
+    surface-container: light-dark(#ffffff, #181c19),
+    surface-container-high: light-dark(#e8ece6, #212722),
+    surface-container-highest: light-dark(#e8ece6, #212722),
+    on-surface: light-dark(#171a17, #eef2ee),
+    on-surface-variant: light-dark(#586157, #9ca69d),
+    outline: light-dark(#9aa398, #6c766d),
+    outline-variant: light-dark(#d5dbd2, #2e362f),
+  ));
+}

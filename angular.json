@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "angular-image-rotation": {
+    "ocr-rotation-editor": {
       "projectType": "library",
       "root": "projects/rotate-lib",
       "sourceRoot": "projects/rotate-lib/src",
@@ -13,7 +13,7 @@
           "builder": "@angular/build:library",
           "options": {
             "tsConfig": "projects/rotate-lib/tsconfig.lib.prod.json",
-            "outputPath": "dist/angular-image-rotation",
+            "outputPath": "dist/ocr-rotation-editor",
             "assets": [
               {
                 "glob": "LICENSE",
@@ -90,6 +90,7 @@
               }
             ],
             "styles": [
+              "projects/showcase/src/material-theme.scss",
               "projects/showcase/src/styles.css"
             ]
           },
@@ -98,7 +99,7 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
+                  "maximumWarning": "700kB",
                   "maximumError": "1MB"
                 },
                 {

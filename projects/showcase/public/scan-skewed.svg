@@ -1,29 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 980">
-  <rect width="760" height="980" fill="#e7e9e6"/>
-  <rect x="84" y="46" width="592" height="888" rx="8" fill="#fffefb" stroke="#d4d7d2" stroke-width="3"/>
-  <g transform="rotate(-3 380 490)" fill="#26332c">
-    <rect x="154" y="132" width="300" height="22" rx="4"/>
-    <rect x="154" y="181" width="442" height="10" rx="3" opacity=".8"/>
-    <rect x="154" y="211" width="420" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="241" width="438" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="271" width="398" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="301" width="432" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="331" width="415" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="361" width="443" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="391" width="390" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="421" width="437" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="451" width="419" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="481" width="444" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="511" width="395" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="541" width="436" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="571" width="418" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="601" width="440" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="631" width="386" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="661" width="430" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="691" width="412" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="721" width="442" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="751" width="402" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="781" width="434" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="811" width="292" height="10" rx="3" opacity=".65"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="980" viewBox="0 0 760 980">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f4f2e9"/><stop offset=".5" stop-color="#fffef9"/><stop offset="1" stop-color="#eae8df"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="12"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="760" height="980" fill="url(#paper)"/>
+  <g transform="rotate(-3 380 490)" fill="#343a37" font-family="Georgia, serif">
+    <text x="76" y="115" font-size="28" font-weight="bold">DOCUMENT SERVICES</text>
+    <text x="76" y="152" font-size="17">Records and correspondence office</text>
+    <path d="M76 175h608" stroke="#828783" stroke-width="1"/>
+    <text x="76" y="230" font-size="21" font-weight="bold">Document review notice</text>
+    <text x="76" y="270" font-size="16">Reference: SC-2048                                     12 March 2024</text>
+    <g font-size="19">
+      <text x="76" y="342">Dear recipient,</text>
+      <text x="76" y="395">This letter confirms that your documents have been</text>
+      <text x="76" y="428">received and added to the review queue. Please retain</text>
+      <text x="76" y="461">this notice for your records until processing is complete.</text>
+      <text x="76" y="527">Our team will contact you if further details are needed.</text>
+      <text x="76" y="560">You may provide the reference number shown above</text>
+      <text x="76" y="593">when making an enquiry about this submission.</text>
+      <text x="76" y="670">Thank you for your cooperation.</text>
+      <text x="76" y="755">Records Office</text>
+    </g>
+    <path d="M76 866h608" stroke="#a9aba5"/>
+    <text x="76" y="900" font-size="14">Correspondence copy · Page 1</text>
   </g>
+  <rect width="760" height="980" filter="url(#grain)" opacity=".035"/>
 </svg>

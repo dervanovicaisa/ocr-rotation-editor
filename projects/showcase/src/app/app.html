@@ -1,11 +1,26 @@
 <main class="demo-page">
   <header class="demo-heading">
-    <p class="eyebrow">ANGULAR OCR ROTATION</p>
-    <h1>Straighten scans before OCR</h1>
-    <p class="intro">
-      Review page orientation, align text rows and pass corrected angles to your
-      OCR workflow.
-    </p>
+    <div class="demo-heading__content">
+      <p class="eyebrow">OCR ROTATION EDITOR</p>
+      <h1>Straighten scans before OCR</h1>
+      <p class="intro">
+        Skewed or sideways scans can reduce OCR accuracy. Review page orientation
+        and correct the angle before sending documents to your OCR workflow.
+      </p>
+    </div>
+    <div class="demo-toolbar">
+      <div class="demo-theme">
+        <span class="demo-theme__label" aria-hidden="true">Appearance</span>
+        <mat-button-toggle-group aria-label="Theme" [hideSingleSelectionIndicator]="true" [value]="theme()" (change)="theme.set($event.value)">
+          <mat-button-toggle value="light">Light</mat-button-toggle>
+          <mat-button-toggle value="dark">Dark</mat-button-toggle>
+          <mat-button-toggle value="auto">Auto</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+      <button class="demo-dialog-button" matButton="outlined" type="button" (click)="openDialog(dialogEditor)">
+        Open in dialog
+      </button>
+    </div>
   </header>
 
   <section class="viewer-frame" aria-label="OCR rotation editor demo">
@@ -19,12 +34,21 @@
     } @else {
       <div class="closed-state">
         <p>The editor is closed.</p>
-        <button type="button" (click)="viewerOpen = true">
+        <button matButton="filled" type="button" (click)="viewerOpen = true">
           Reopen editor
         </button>
       </div>
     }
   </section>
+
+  <ng-template #dialogEditor>
+    <ocr-rotation-editor
+      [pages]="pages"
+      [autoDetect]="autoDetect"
+      (saved)="handleSaved($event)"
+      (closed)="dialog.closeAll()"
+    />
+  </ng-template>
 
   @if (savedRotations) {
     <aside class="save-result" aria-live="polite">

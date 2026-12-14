@@ -9,13 +9,12 @@
   display: grid;
   inline-size: 100%;
   block-size: 100%;
-  min-inline-size: 0;
   min-block-size: var(--ocr-rot-size-stage-min);
   place-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at center, var(--ocr-rot-color-stage-center), transparent 76%),
-    var(--ocr-rot-color-stage);
+  border: var(--ocr-rot-border-width) solid var(--ocr-rot-color-border, var(--ocr-rot-default-color-border));
+  border-radius: var(--ocr-rot-radius-md);
+  background: var(--ocr-rot-color-stage, var(--ocr-rot-default-color-stage));
 }
 
 .ocr-rot-stage__guides {
@@ -23,18 +22,30 @@
   z-index: 1;
   inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent var(--ocr-rot-guide-gap),
-    var(--ocr-rot-color-guide) var(--ocr-rot-guide-line),
-    transparent calc(var(--ocr-rot-guide-gap) + var(--ocr-rot-guide-line))
-  );
+  mix-blend-mode: difference;
+}
+
+.ocr-rot-stage__guides::before,
+.ocr-rot-stage__guides::after {
+  position: absolute;
+  content: '';
+  background: var(--ocr-rot-color-guide, var(--ocr-rot-default-color-guide));
+}
+
+.ocr-rot-stage__guides::before {
+  inset-inline: 0;
+  inset-block-start: 50%;
+  block-size: var(--ocr-rot-guide-line);
+}
+
+.ocr-rot-stage__guides::after {
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: var(--ocr-rot-guide-line);
 }
 
 .ocr-rot-stage__image {
   position: absolute;
-  z-index: 0;
   inset-block-start: 50%;
   inset-inline-start: 50%;
   display: block;
@@ -43,10 +54,8 @@
   opacity: 0;
   object-fit: contain;
   transform-origin: center;
-  filter: drop-shadow(0 var(--ocr-rot-shadow-y) var(--ocr-rot-shadow-blur) var(--ocr-rot-color-shadow));
-  transition:
-    transform var(--ocr-rot-motion-duration) ease,
-    opacity var(--ocr-rot-motion-duration) ease;
+  filter: drop-shadow(0 var(--ocr-rot-shadow-y) var(--ocr-rot-shadow-blur) color-mix(in srgb, var(--ocr-rot-color-shadow, var(--ocr-rot-default-color-shadow)) 20%, transparent));
+  transition: transform var(--ocr-rot-motion-duration) ease, opacity var(--ocr-rot-motion-duration) ease;
 }
 
 .ocr-rot-stage__image--visible {
@@ -58,16 +67,16 @@
   max-inline-size: calc(100% - var(--ocr-rot-space-6));
   margin: 0;
   padding: var(--ocr-rot-space-2) var(--ocr-rot-space-3);
-  border: var(--ocr-rot-border-width) solid var(--ocr-rot-color-border);
+  border: var(--ocr-rot-border-width) solid var(--ocr-rot-color-border, var(--ocr-rot-default-color-border));
   border-radius: var(--ocr-rot-radius-sm);
-  background: var(--ocr-rot-color-surface);
-  color: var(--ocr-rot-color-text-muted);
+  background: var(--ocr-rot-color-surface, var(--ocr-rot-default-color-surface));
+  color: var(--ocr-rot-color-text-muted, var(--ocr-rot-default-color-text-muted));
   font-size: var(--ocr-rot-font-size-sm);
   text-align: center;
 }
 
 .ocr-rot-stage__message--error {
-  color: var(--ocr-rot-color-danger);
+  color: var(--ocr-rot-color-danger, var(--ocr-rot-default-color-danger));
 }
 
 @media (prefers-reduced-motion: reduce) {

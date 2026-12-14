@@ -7,6 +7,7 @@ export interface OcrRotationTranslations {
   editorLabel: string;
   title: string;
   page: string;
+  pages?: string;
   of: string;
   previousPage: string;
   nextPage: string;
@@ -32,6 +33,7 @@ export interface OcrRotationTranslations {
   correctionError: string;
   close: string;
   applyAndRunOcr: string;
+  changesSubmitted: string;
   noChanges: string;
   onePageChanged: string;
   manyPagesChanged: string;
@@ -48,10 +50,11 @@ export type OcrRotationTranslationDictionary = Record<
 export const DEFAULT_OCR_ROTATION_TRANSLATIONS: OcrRotationTranslationDictionary =
   {
     cnr: {
-      eyebrow: 'ISPRAVKA ZA OCR',
+      eyebrow: 'Priprema skenova',
       editorLabel: 'Uređivač ispravljanja skenova',
-      title: 'Ispravi skenove prije OCR-a',
+      title: 'Priprema skenova za OCR',
       page: 'Strana',
+      pages: 'stranica',
       of: 'od',
       previousPage: 'Prethodna strana',
       nextPage: 'Sljedeća strana',
@@ -72,11 +75,12 @@ export const DEFAULT_OCR_ROTATION_TRANSLATIONS: OcrRotationTranslationDictionary
       showGuides: 'Prikaži vodilje',
       hideGuides: 'Sakrij vodilje',
       guideDescription: 'Poravnaj redove teksta sa vodoravnim vodiljama.',
-      automaticCorrection: 'Automatski ispravi',
+      automaticCorrection: 'Ispravi nagib',
       correcting: 'Ispravljanje…',
       correctionError: 'Automatsko ispravljanje nije uspjelo',
-      close: 'Zatvori',
-      applyAndRunOcr: 'Primijeni i pokreni OCR',
+      close: 'Otkaži',
+      applyAndRunOcr: 'Pokreni OCR',
+      changesSubmitted: 'Izmjene su proslijeđene aplikaciji.',
       noChanges: 'Nema izmijenjenih stranica',
       onePageChanged: '1 izmijenjena stranica',
       manyPagesChanged: 'izmijenjenih stranica',
@@ -85,10 +89,11 @@ export const DEFAULT_OCR_ROTATION_TRANSLATIONS: OcrRotationTranslationDictionary
       imageError: 'Slika se ne može učitati.',
     },
     en: {
-      eyebrow: 'OCR PREPARATION',
+      eyebrow: 'Scan preparation',
       editorLabel: 'Scan deskew editor',
-      title: 'Straighten scans before OCR',
+      title: 'OCR scan preparation',
       page: 'Page',
+      pages: 'pages',
       of: 'of',
       previousPage: 'Previous page',
       nextPage: 'Next page',
@@ -109,11 +114,12 @@ export const DEFAULT_OCR_ROTATION_TRANSLATIONS: OcrRotationTranslationDictionary
       showGuides: 'Show guides',
       hideGuides: 'Hide guides',
       guideDescription: 'Align text rows with the horizontal guides.',
-      automaticCorrection: 'Auto-correct',
+      automaticCorrection: 'Straighten',
       correcting: 'Correcting…',
       correctionError: 'Automatic correction failed',
-      close: 'Close',
-      applyAndRunOcr: 'Apply and run OCR',
+      close: 'Cancel',
+      applyAndRunOcr: 'Run OCR',
+      changesSubmitted: 'Changes sent to the application.',
       noChanges: 'No changed pages',
       onePageChanged: '1 page changed',
       manyPagesChanged: 'pages changed',

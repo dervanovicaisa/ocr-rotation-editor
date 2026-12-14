@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { OCR_ROTATION_LOCALE } from 'angular-image-rotation';
+import { OCR_ROTATION_LOCALE } from 'ocr-rotation-editor';
 
 export const appConfig: ApplicationConfig = {
   providers: [

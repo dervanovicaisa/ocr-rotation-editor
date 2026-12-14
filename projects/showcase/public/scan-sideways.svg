@@ -1,29 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 980">
-  <rect width="760" height="980" fill="#e7e9e6"/>
-  <rect x="84" y="46" width="592" height="888" rx="8" fill="#fffefb" stroke="#d4d7d2" stroke-width="3"/>
-  <rect x="154" y="132" width="300" height="22" rx="4" fill="#26332c"/>
-  <g fill="#26332c">
-    <rect x="154" y="181" width="442" height="10" rx="3" opacity=".8"/>
-    <rect x="154" y="211" width="420" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="241" width="438" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="271" width="398" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="301" width="432" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="331" width="415" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="361" width="443" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="391" width="390" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="421" width="437" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="451" width="419" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="481" width="444" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="511" width="395" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="541" width="436" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="571" width="418" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="601" width="440" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="631" width="386" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="661" width="430" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="691" width="412" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="721" width="442" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="751" width="402" height="10" rx="3" opacity=".65"/>
-    <rect x="154" y="781" width="434" height="10" rx="3" opacity=".75"/>
-    <rect x="154" y="811" width="292" height="10" rx="3" opacity=".65"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="980" viewBox="0 0 760 980">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f1efe6"/><stop offset=".5" stop-color="#fffef8"/><stop offset="1" stop-color="#e9e7de"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="21"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="760" height="980" fill="url(#paper)"/>
+  <g fill="#343936" font-family="Georgia, serif">
+    <text x="78" y="110" font-size="26" font-weight="bold">RECEIPT OF DOCUMENTS</text>
+    <text x="78" y="150" font-size="16">Reference SC-2048 · Archive copy</text>
+    <path d="M78 176h600" stroke="#858985"/>
+    <g font-size="19">
+      <text x="78" y="242">The following records were received for processing:</text>
+      <text x="100" y="310">Application form and signed declaration</text>
+      <text x="100" y="351">Supporting correspondence</text>
+      <text x="100" y="392">Supplementary information sheet</text>
+      <text x="78" y="480">Each item has been checked for completeness. The</text>
+      <text x="78" y="513">original documents will be returned where applicable.</text>
+      <text x="78" y="590">Please keep this receipt with your other records.</text>
+      <text x="78" y="700">Received by: __________________________</text>
+      <text x="78" y="755">Date: __________________________________</text>
+    </g>
+    <path d="M78 865h600" stroke="#a9aba5"/>
+    <text x="78" y="901" font-size="14">Receipt copy · Page 2</text>
   </g>
+  <rect width="760" height="980" filter="url(#grain)" opacity=".035"/>
 </svg>

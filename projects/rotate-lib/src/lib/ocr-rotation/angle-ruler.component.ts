@@ -36,6 +36,9 @@ export class AngleRulerComponent {
   readonly label = this.translations[this.locale].fineTilt;
 
   private resizeObserver?: ResizeObserver;
+  private themeObserver?: MutationObserver;
+  private colorScheme?: MediaQueryList;
+  private readonly onThemeChange = () => this.scheduleDraw();
   private animationFrame: number | null = null;
   private ready = false;
   private dragging = false;
@@ -59,11 +62,26 @@ export class AngleRulerComponent {
         this.resizeObserver = new ResizeObserver(() => this.scheduleDraw());
         this.resizeObserver.observe(canvas);
       }
+      if (typeof MutationObserver !== 'undefined') {
+        this.themeObserver = new MutationObserver(this.onThemeChange);
+        for (let node: HTMLElement | null = canvas; node; node = node.parentElement) {
+          this.themeObserver.observe(node, {
+            attributes: true,
+            attributeFilter: ['class', 'style', 'data-theme', 'data-ocr-theme'],
+          });
+        }
+      }
+      if (typeof matchMedia !== 'undefined') {
+        this.colorScheme = matchMedia('(prefers-color-scheme: dark)');
+        this.colorScheme.addEventListener('change', this.onThemeChange);
+      }
       this.scheduleDraw();
     });
 
     this.destroyRef.onDestroy(() => {
       this.resizeObserver?.disconnect();
+      this.themeObserver?.disconnect();
+      this.colorScheme?.removeEventListener('change', this.onThemeChange);
       if (this.animationFrame !== null && typeof cancelAnimationFrame !== 'undefined') {
         cancelAnimationFrame(this.animationFrame);
       }
@@ -183,39 +201,51 @@ export class AngleRulerComponent {
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, bounds.width, bounds.height);
     const style = getComputedStyle(canvas);
-    const rulerTick =
-      style.getPropertyValue('--ocr-rot-color-ruler-tick').trim() || style.color;
-    const rulerLabel =
-      style.getPropertyValue('--ocr-rot-color-ruler-label').trim() || style.color;
+    const probe = canvas.ownerDocument.createElement('span');
+    probe.style.display = 'none';
+    canvas.parentElement?.appendChild(probe);
+    const resolveColor = (value: string): string => {
+      probe.style.color = value;
+      return getComputedStyle(probe).color;
+    };
+    const rulerTick = resolveColor(
+      'var(--ocr-rot-color-ruler-tick, var(--ocr-rot-default-color-ruler-tick, var(--mat-sys-on-surface-variant, CanvasText)))'
+    );
+    const rulerLabel = resolveColor(
+      'var(--ocr-rot-color-ruler-label, var(--mat-sys-on-surface, CanvasText))'
+    );
+    const markerColor = resolveColor(
+      'var(--ocr-rot-color-accent, var(--mat-sys-primary, LinkText))'
+    );
+    probe.remove();
     context.strokeStyle = rulerTick;
     context.fillStyle = rulerLabel;
     context.lineWidth = 1;
-    context.font = style.font;
+    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     context.textAlign = 'center';
 
     const minimum = this.min();
     const maximum = this.max();
-    const tickCount = Math.round((maximum - minimum) / 0.5);
-    for (let index = 0; index <= tickCount; index += 1) {
-      const angle = minimum + (index / tickCount) * (maximum - minimum);
-      const isMajor = Math.abs(angle / 5 - Math.round(angle / 5)) < 1e-4;
-      const isMinor = Math.abs(angle / 1 - Math.round(angle)) < 1e-4;
-      const x = (index / tickCount) * bounds.width;
-      const tickLength = isMajor ? bounds.height * 0.5 : isMinor ? bounds.height * 0.32 : bounds.height * 0.18;
+    for (let angle = Math.ceil(minimum); angle <= maximum; angle += 1) {
+      const isMajor = angle % 5 === 0;
+      const x = ((angle - minimum) / (maximum - minimum)) * bounds.width;
+      const tickLength = isMajor ? bounds.height * 0.45 : bounds.height * 0.25;
 
       context.beginPath();
       context.moveTo(x, bounds.height);
       context.lineTo(x, bounds.height - tickLength);
       context.stroke();
-      if (isMajor) {
-        context.fillText(`${Math.round(angle)}°`, x, bounds.height * 0.35);
+      if (isMajor && angle > minimum && angle < maximum) {
+        const label = `${Math.round(angle)}°`;
+        const halfWidth = context.measureText(label).width / 2;
+        const labelX = Math.max(halfWidth, Math.min(bounds.width - halfWidth, x));
+        context.fillText(label, labelX, bounds.height * 0.35);
       }
     }
 
     const markerX =
       ((this.value() - minimum) / (maximum - minimum)) * bounds.width;
-    context.strokeStyle =
-      style.getPropertyValue('--ocr-rot-color-accent').trim() || style.color;
+    context.strokeStyle = markerColor;
     context.lineWidth = 2;
     context.beginPath();
     context.moveTo(markerX, 0);

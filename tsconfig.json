@@ -15,8 +15,8 @@
     "moduleResolution": "bundler",
     "importHelpers": true,
     "paths": {
-      "angular-image-rotation": [
-        "./dist/angular-image-rotation"
+      "ocr-rotation-editor": [
+        "./dist/ocr-rotation-editor"
       ]
     },
     "target": "ES2022",

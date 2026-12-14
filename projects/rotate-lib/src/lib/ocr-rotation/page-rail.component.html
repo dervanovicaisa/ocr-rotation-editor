@@ -1,4 +1,8 @@
 <nav class="ocr-rot-page-rail" [attr.aria-label]="text().choosePage">
+  <div class="ocr-rot-page-rail__heading">
+    <span>{{ text().choosePage }} ({{ pages().length }})</span>
+  </div>
+  <div class="ocr-rot-page-rail__list">
   @for (page of pages(); track page.id; let index = $index) {
     <button
       class="ocr-rot-page-rail__item"
@@ -13,19 +17,23 @@
       [attr.aria-current]="activeId() === page.id ? 'page' : null"
       (click)="pageSelected.emit(page.id)"
     >
-      <img
-        [src]="page.resolvedSrc"
-        [alt]="text().pageAlt + ' ' + (index + 1)"
-        [style.transform]="'rotate(' + page.rotation + 'deg)'"
-      />
-      <span class="ocr-rot-page-rail__number" aria-hidden="true">
-        {{ index + 1 }}
+      <span class="ocr-rot-page-rail__label" aria-hidden="true">
+        {{ text().page }} {{ index + 1 }}
+        <span>{{ page.rotation.toFixed(1) }}°</span>
+      </span>
+      <span class="ocr-rot-page-rail__preview" aria-hidden="true">
+        <img
+          [src]="page.resolvedSrc"
+          alt=""
+          [style.transform]="'rotate(' + page.rotation + 'deg)'"
+        />
       </span>
       @if (modifiedIds().has(page.id)) {
-        <span class="ocr-rot-page-rail__modified">{{ text().modified }}</span>
+        <span class="ocr-rot-page-rail__modified" aria-hidden="true">{{ text().modified }}</span>
       }
     </button>
   } @empty {
     <p class="ocr-rot-page-rail__empty">{{ text().noPages }}</p>
   }
+  </div>
 </nav>

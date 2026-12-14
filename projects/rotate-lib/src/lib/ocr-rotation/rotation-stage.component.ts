@@ -59,7 +59,6 @@ export class RotationStageComponent {
     const rotatedWidth = image.width * cosine + image.height * sine;
     const rotatedHeight = image.width * sine + image.height * cosine;
     return Math.min(
-      1,
       (stage.width * 0.92) / rotatedWidth,
       (stage.height * 0.92) / rotatedHeight
     );

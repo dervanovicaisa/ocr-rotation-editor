@@ -1,6 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
   computed,
   effect,
   inject,
@@ -9,6 +12,14 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { CdkMenuModule } from '@angular/cdk/menu';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { AngleRulerComponent } from './angle-ruler.component';
 import {
   composeRotation,
@@ -22,6 +33,7 @@ import { PageRailComponent } from './page-rail.component';
 import { RotationEditorState } from './rotation-editor-state.service';
 import { OCR_ROTATION_CONFIG } from './rotation-config';
 import { RotationStageComponent } from './rotation-stage.component';
+import { RotationIconsService } from './rotation-icons.service';
 import {
   OCR_ROTATION_LOCALE,
   OCR_ROTATION_TRANSLATIONS,
@@ -35,31 +47,68 @@ import {
     OrientationButtonsComponent,
     PageRailComponent,
     RotationStageComponent,
+    CdkMenuModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    MatProgressSpinnerModule,
+    MatTooltipModule,
   ],
   providers: [RotationEditorState],
+  host: {
+    '[class.ocr-rot-fallback-theme]': 'fallbackTheme()',
+    '[attr.data-ocr-theme]': 'theme()',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ocr-rotation-editor.component.html',
-  styleUrl: './ocr-rotation-editor.component.css',
+  styleUrls: ['./ocr-rotation-editor.component.css', './ocr-rotation-theme.scss'],
 })
 export class OcrRotationEditorComponent {
   private static nextInstance = 0;
 
   readonly pages = input.required<readonly OcrRotationPage[]>();
   readonly autoDetect = input<AutoDetectRotation | undefined>();
+  readonly theme = input<'light' | 'dark' | 'auto'>('light');
   readonly saved = output<readonly SavedPageRotation[]>();
   readonly closed = output<void>();
 
   readonly instanceId = `ocr-rotation-editor-${OcrRotationEditorComponent.nextInstance++}`;
   readonly state = inject(RotationEditorState);
   readonly config = inject(OCR_ROTATION_CONFIG);
+  readonly fallbackTheme = signal(false);
 
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly locale = inject(OCR_ROTATION_LOCALE);
+  private readonly icons = inject(RotationIconsService);
+  private readonly snackBar = inject(MatSnackBar);
   private readonly translations = inject(OCR_ROTATION_TRANSLATIONS);
   readonly text = computed(() => this.translations[this.locale]);
   readonly showGuides = signal(this.config.showGuides);
   readonly detecting = signal(false);
   readonly detectionError = signal<string | null>(null);
   readonly activePage = this.state.activePage;
+  readonly activePageModified = computed(() => {
+    const page = this.activePage();
+    return !!page && this.state.modifiedIds().has(page.id);
+  });
+  readonly menuTheme = signal({
+    surface: '',
+    control: '',
+    text: '',
+    border: '',
+    focus: '',
+    shadow: '',
+    colorScheme: '',
+    spacing: '',
+    radius: '',
+    borderWidth: '',
+    focusWidth: '',
+    focusOffset: '',
+    shadowY: '',
+    shadowBlur: '',
+  });
   readonly fineAngle = computed(() => {
     const page = this.activePage();
     return page
@@ -82,6 +131,25 @@ export class OcrRotationEditorComponent {
       const pages = this.pages();
       untracked(() => this.state.setPages(pages));
     });
+    afterNextRender(() => {
+      const parent = this.host.nativeElement.parentElement;
+      const update = () => {
+        this.fallbackTheme.set(
+          !parent || !getComputedStyle(parent).getPropertyValue('--mat-sys-primary').trim()
+        );
+      };
+      update();
+      if (parent && typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(update);
+        for (let ancestor: HTMLElement | null = parent; ancestor; ancestor = ancestor.parentElement) {
+          observer.observe(ancestor, {
+            attributes: true,
+            attributeFilter: ['class', 'style', 'data-theme'],
+          });
+        }
+        this.destroyRef.onDestroy(() => observer.disconnect());
+      }
+    });
   }
 
   onOrientationChange(delta: number): void {
@@ -92,6 +160,29 @@ export class OcrRotationEditorComponent {
         rotateOrientation(page.rotation, delta, this.config.fineRange)
       );
     }
+  }
+
+  syncMenuTheme(editor: HTMLElement): void {
+    const styles = getComputedStyle(editor);
+    const color = (name: string) =>
+      styles.getPropertyValue(`--ocr-rot-color-${name}`).trim() ||
+      styles.getPropertyValue(`--ocr-rot-default-color-${name}`).trim();
+    this.menuTheme.set({
+      surface: color('surface'),
+      control: color('control'),
+      text: color('text'),
+      border: color('border'),
+      focus: color('focus'),
+      shadow: color('shadow'),
+      colorScheme: styles.colorScheme,
+      spacing: styles.getPropertyValue('--ocr-rot-space-1').trim(),
+      radius: styles.getPropertyValue('--ocr-rot-radius-md').trim(),
+      borderWidth: styles.getPropertyValue('--ocr-rot-border-width').trim(),
+      focusWidth: styles.getPropertyValue('--ocr-rot-focus-width').trim(),
+      focusOffset: styles.getPropertyValue('--ocr-rot-focus-offset').trim(),
+      shadowY: styles.getPropertyValue('--ocr-rot-shadow-y').trim(),
+      shadowBlur: styles.getPropertyValue('--ocr-rot-shadow-blur').trim(),
+    });
   }
 
   onFineAngleChange(fineAngle: number): void {
@@ -115,10 +206,7 @@ export class OcrRotationEditorComponent {
     }
     const angle = element.valueAsNumber;
     if (Number.isFinite(angle)) {
-      const page = this.activePage();
-      if (page) {
-        this.state.setRotation(page.id, angle);
-      }
+      this.onFineAngleChange(angle);
     }
   }
 
@@ -224,5 +312,6 @@ export class OcrRotationEditorComponent {
     this.saved.emit(
       this.state.modifiedPages().map(({ id, rotation }) => ({ id, rotation }))
     );
+    this.snackBar.open(this.text().changesSubmitted, undefined, { duration: 3000 });
   }
 }

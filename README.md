@@ -1,4 +1,4 @@
-# Angular OCR Rotation
+# OCR Rotation Editor
 
 Angular 22 library for deskewing scanned document pages before OCR. The
 standalone editor fits inside a page, drawer, or dialog supplied by the host

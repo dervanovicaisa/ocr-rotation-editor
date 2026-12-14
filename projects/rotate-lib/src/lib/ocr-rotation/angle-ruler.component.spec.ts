@@ -45,4 +45,12 @@ describe('AngleRuler', () => {
 
     expect(component.value()).toBe(0.1);
   });
+
+  it('schedules a redraw when an ancestor theme changes', async () => {
+    await new Promise<void>((resolve) => setTimeout(resolve, 50));
+    const animationFrame = spyOn(window, 'requestAnimationFrame').and.callThrough();
+    fixture.nativeElement.setAttribute('data-theme', 'dark');
+    await new Promise<void>((resolve) => setTimeout(resolve, 50));
+    expect(animationFrame).toHaveBeenCalled();
+  });
 });

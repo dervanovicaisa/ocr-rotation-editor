@@ -1,0 +1,22 @@
+@use '@angular/material' as mat;
+@use './ocr-rotation-palette' as palette;
+
+:host(.ocr-rot-fallback-theme) {
+  @include mat.theme((
+    color: (
+      primary: mat.$green-palette,
+      tertiary: mat.$green-palette,
+    ),
+    density: 0,
+  ));
+  @include palette.colors();
+  color-scheme: light;
+}
+
+:host(.ocr-rot-fallback-theme[data-ocr-theme='dark']) {
+  color-scheme: dark;
+}
+
+:host(.ocr-rot-fallback-theme[data-ocr-theme='auto']) {
+  color-scheme: light dark;
+}
