@@ -1,0 +1,181 @@
+<section
+  class="ocr-rot-editor"
+  tabindex="0"
+  [attr.aria-label]="text().editorLabel"
+  (keydown)="onEditorKeydown($event)"
+>
+  <header class="ocr-rot-editor__header">
+    <div class="ocr-rot-editor__heading">
+      <p class="ocr-rot-editor__eyebrow">{{ text().eyebrow }}</p>
+      <h2>{{ text().title }}</h2>
+    </div>
+    @if (state.pages().length > 0) {
+      <div class="ocr-rot-editor__page-navigation">
+        <p aria-live="polite">
+          {{ text().page }} {{ state.activeIndex() + 1 }}
+          {{ text().of }} {{ state.pages().length }}
+        </p>
+        <button
+          type="button"
+          class="ocr-rot-icon-button"
+          [attr.aria-label]="text().previousPage"
+          [disabled]="state.activeIndex() <= 0"
+          (click)="selectAdjacentPage(-1)"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m12.5 4-6 6 6 6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="ocr-rot-icon-button"
+          [attr.aria-label]="text().nextPage"
+          [disabled]="state.activeIndex() < 0 || state.activeIndex() >= state.pages().length - 1"
+          (click)="selectAdjacentPage(1)"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m7.5 4 6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    }
+  </header>
+
+  <div class="ocr-rot-editor__workspace">
+    <ocr-rotation-page-rail
+      [pages]="state.pages()"
+      [activeId]="state.activePageId()"
+      [modifiedIds]="state.modifiedIds()"
+      (pageSelected)="state.selectPage($event)"
+    />
+
+    <div class="ocr-rot-editor__stage">
+      @if (activePage(); as page) {
+        <p class="ocr-rot-editor__guide-hint">{{ text().guideDescription }}</p>
+        <ocr-rotation-stage
+          [src]="page.resolvedSrc"
+          [alt]="text().pageAlt + ' ' + (state.activeIndex() + 1)"
+          [rotation]="page.rotation"
+          [guides]="showGuides()"
+        />
+      } @else {
+        <ocr-rotation-stage [guides]="showGuides()" />
+      }
+    </div>
+  </div>
+
+  <section class="ocr-rot-editor__controls" [attr.aria-label]="text().orientation">
+    <div class="ocr-rot-editor__control-block">
+      <div class="ocr-rot-editor__control-heading">
+        <div>
+          <h3>{{ text().orientation }}</h3>
+        </div>
+        <ocr-rotation-orientation-buttons
+          [disabled]="!activePage()"
+          (rotate)="onOrientationChange($event)"
+        />
+      </div>
+    </div>
+
+    <div class="ocr-rot-editor__control-block ocr-rot-editor__fine-control">
+      <div class="ocr-rot-editor__control-heading">
+        <div>
+          <h3>{{ text().fineTilt }}</h3>
+          <p>{{ text().fineTiltHint }}</p>
+        </div>
+        <output>{{ fineAngle().toFixed(1) }}°</output>
+      </div>
+      <ocr-rotation-angle-ruler
+        [value]="fineAngle()"
+        [min]="-config.fineRange"
+        [max]="config.fineRange"
+        [step]="config.step"
+        [disabled]="!activePage()"
+        (valueChange)="onFineAngleChange($event)"
+      />
+      <div class="ocr-rot-editor__fine-limits" aria-hidden="true">
+        <span>{{ -config.fineRange }}°</span>
+        <span>0°</span>
+        <span>{{ config.fineRange }}°</span>
+      </div>
+    </div>
+
+    <div class="ocr-rot-editor__extra-controls">
+      <label [attr.for]="instanceId + '-exact'">{{ text().exactAngle }}</label>
+      <div class="ocr-rot-editor__exact-input">
+        <input
+          [id]="instanceId + '-exact'"
+          type="number"
+          min="-360"
+          max="360"
+          [disabled]="!activePage()"
+          [step]="config.step"
+          [value]="activePage()?.rotation ?? 0"
+          (change)="onExactAngleChange($event)"
+        />
+        <span aria-hidden="true">°</span>
+      </div>
+      <button
+        type="button"
+        class="ocr-rot-button ocr-rot-button--secondary"
+        [disabled]="!activePage() || activePage()?.rotation === activePage()?.originalRotation"
+        (click)="resetCurrentPage()"
+      >
+        {{ text().reset }}
+      </button>
+      <button
+        type="button"
+        class="ocr-rot-button ocr-rot-button--secondary"
+        [attr.aria-label]="showGuides() ? text().hideGuides : text().showGuides"
+        [attr.aria-pressed]="showGuides()"
+        (click)="showGuides.update((visible) => !visible)"
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M2 5h16M2 10h16M2 15h16" />
+        </svg>
+        {{ showGuides() ? text().hideGuides : text().showGuides }}
+      </button>
+      @if (autoDetect()) {
+        <button
+          type="button"
+          class="ocr-rot-button ocr-rot-button--secondary ocr-rot-editor__auto-correct"
+          [disabled]="detecting() || !activePage()"
+          (click)="runAutoCorrection()"
+        >
+          {{ detecting() ? text().correcting : text().automaticCorrection }}
+        </button>
+      }
+    </div>
+
+    @if (detectionError()) {
+      <p class="ocr-rot-editor__error" role="alert">{{ detectionError() }}</p>
+    }
+  </section>
+
+  <footer class="ocr-rot-editor__footer">
+    <div class="ocr-rot-editor__status">
+      <p aria-live="polite">{{ status() }}</p>
+      <span>{{ text().keyboardShortcuts }}</span>
+    </div>
+    <div class="ocr-rot-editor__actions">
+      <button
+        type="button"
+        class="ocr-rot-button ocr-rot-button--secondary"
+        (click)="closed.emit()"
+      >
+        {{ text().close }}
+      </button>
+      <button
+        type="button"
+        class="ocr-rot-button ocr-rot-button--primary"
+        [disabled]="!canApply()"
+        (click)="applyChanges()"
+      >
+        {{ text().applyAndRunOcr }}
+        @if (state.modifiedCount() > 0) {
+          <span class="ocr-rot-editor__change-count">{{ state.modifiedCount() }}</span>
+        }
+      </button>
+    </div>
+  </footer>
+</section>

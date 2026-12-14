@@ -1,0 +1,27 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+.ocr-rot-angle-ruler {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--ocr-rot-size-ruler, 4.25rem);
+  border: var(--ocr-rot-border-width, 1px) solid var(--ocr-rot-color-border, #d7e0da);
+  border-radius: var(--ocr-rot-radius-md, 0.7rem);
+  background: var(--ocr-rot-color-ruler, #edf2ee);
+  color: var(--ocr-rot-color-text, #1a2821);
+  font: inherit;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.ocr-rot-angle-ruler:focus-visible {
+  outline: var(--ocr-rot-focus-width, 3px) solid var(--ocr-rot-color-focus, #35a882);
+  outline-offset: var(--ocr-rot-focus-offset, 2px);
+}
+
+.ocr-rot-angle-ruler[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

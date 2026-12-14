@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+.ocr-rot-orientation-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ocr-rot-space-2);
+}
+
+.ocr-rot-orientation-buttons button {
+  display: inline-flex;
+  min-block-size: var(--ocr-rot-size-control);
+  align-items: center;
+  justify-content: center;
+  gap: var(--ocr-rot-space-2);
+  padding-inline: var(--ocr-rot-space-3);
+  border: var(--ocr-rot-border-width) solid var(--ocr-rot-color-border);
+  border-radius: var(--ocr-rot-radius-sm);
+  background: var(--ocr-rot-color-control);
+  color: var(--ocr-rot-color-text);
+  font: inherit;
+  font-size: var(--ocr-rot-font-size-sm);
+  cursor: pointer;
+}
+
+.ocr-rot-orientation-buttons button:hover {
+  border-color: var(--ocr-rot-color-accent);
+  background: var(--ocr-rot-color-control-hover);
+}
+
+.ocr-rot-orientation-buttons button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ocr-rot-orientation-buttons button:focus-visible {
+  outline: var(--ocr-rot-focus-width) solid var(--ocr-rot-color-focus);
+  outline-offset: var(--ocr-rot-focus-offset);
+}
+
+.ocr-rot-orientation-buttons svg {
+  inline-size: var(--ocr-rot-size-icon);
+  block-size: var(--ocr-rot-size-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}

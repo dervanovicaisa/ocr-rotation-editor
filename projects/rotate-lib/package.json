@@ -1,12 +1,21 @@
 {
-  "name": "rotate-lib",
+  "name": "angular-image-rotation",
   "version": "0.0.1",
+  "description": "Standalone Angular editor and helpers for straightening document scans before OCR.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dervanovicaisa/rotation-lib.git"
+  },
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
   "peerDependencies": {
-    "@angular/common": "^15.1.0",
-    "@angular/core": "^15.1.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0"
   },
   "dependencies": {
-    "tslib": "^2.3.0"
+    "tslib": "^2.8.1"
   },
   "sideEffects": false
 }

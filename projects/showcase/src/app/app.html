@@ -1,0 +1,43 @@
+<main class="demo-page">
+  <header class="demo-heading">
+    <p class="eyebrow">ANGULAR OCR ROTATION</p>
+    <h1>Straighten scans before OCR</h1>
+    <p class="intro">
+      Review page orientation, align text rows and pass corrected angles to your
+      OCR workflow.
+    </p>
+  </header>
+
+  <section class="viewer-frame" aria-label="OCR rotation editor demo">
+    @if (viewerOpen) {
+      <ocr-rotation-editor
+        [pages]="pages"
+        [autoDetect]="autoDetect"
+        (saved)="handleSaved($event)"
+        (closed)="viewerOpen = false"
+      />
+    } @else {
+      <div class="closed-state">
+        <p>The editor is closed.</p>
+        <button type="button" (click)="viewerOpen = true">
+          Reopen editor
+        </button>
+      </div>
+    }
+  </section>
+
+  @if (savedRotations) {
+    <aside class="save-result" aria-live="polite">
+      <div>
+        <p class="eyebrow">INTEGRATION EXAMPLE</p>
+        <h2>Changed page rotations</h2>
+      </div>
+      <pre>{{ savedRotations | json }}</pre>
+    </aside>
+  }
+
+  <footer class="demo-footer">
+    <span>Auto-correction values in this demo are sample callbacks.</span>
+    <span>Angular 22</span>
+  </footer>
+</main>

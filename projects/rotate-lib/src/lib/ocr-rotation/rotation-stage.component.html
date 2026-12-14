@@ -1,0 +1,28 @@
+<div #stage class="ocr-rot-stage">
+  @if (src(); as imageSrc) {
+    @if (guides()) {
+      <div class="ocr-rot-stage__guides" aria-hidden="true"></div>
+    }
+    <img
+      class="ocr-rot-stage__image"
+      [class.ocr-rot-stage__image--visible]="loaded()"
+      [src]="imageSrc"
+      [alt]="alt()"
+      [style.width.px]="imageDimensions().width"
+      [style.height.px]="imageDimensions().height"
+      [style.transform]="'translate(-50%, -50%) rotate(' + rotation() + 'deg) scale(' + fitScale() + ')'"
+      (load)="onImageLoad($event)"
+      (error)="onImageError()"
+    />
+    @if (!loaded() && !imageError()) {
+      <p class="ocr-rot-stage__message" aria-live="polite">{{ text().loading }}</p>
+    }
+    @if (imageError()) {
+      <p class="ocr-rot-stage__message ocr-rot-stage__message--error" role="alert">
+        {{ text().imageError }}
+      </p>
+    }
+  } @else {
+    <p class="ocr-rot-stage__message">{{ text().noPages }}</p>
+  }
+</div>

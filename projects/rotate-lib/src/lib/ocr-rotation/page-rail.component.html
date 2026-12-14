@@ -1,0 +1,31 @@
+<nav class="ocr-rot-page-rail" [attr.aria-label]="text().choosePage">
+  @for (page of pages(); track page.id; let index = $index) {
+    <button
+      class="ocr-rot-page-rail__item"
+      type="button"
+      [class.ocr-rot-page-rail__item--active]="activeId() === page.id"
+      [attr.aria-label]="
+        text().showPage +
+        ' ' +
+        (index + 1) +
+        (modifiedIds().has(page.id) ? ', ' + text().modifiedPage : '')
+      "
+      [attr.aria-current]="activeId() === page.id ? 'page' : null"
+      (click)="pageSelected.emit(page.id)"
+    >
+      <img
+        [src]="page.resolvedSrc"
+        [alt]="text().pageAlt + ' ' + (index + 1)"
+        [style.transform]="'rotate(' + page.rotation + 'deg)'"
+      />
+      <span class="ocr-rot-page-rail__number" aria-hidden="true">
+        {{ index + 1 }}
+      </span>
+      @if (modifiedIds().has(page.id)) {
+        <span class="ocr-rot-page-rail__modified">{{ text().modified }}</span>
+      }
+    </button>
+  } @empty {
+    <p class="ocr-rot-page-rail__empty">{{ text().noPages }}</p>
+  }
+</nav>

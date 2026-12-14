@@ -1,27 +1,32 @@
-# RotationLib
+# Angular OCR Rotation
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.1.4.
+Angular 22 library for deskewing scanned document pages before OCR. The
+standalone editor fits inside a page, drawer, or dialog supplied by the host
+application; it does not create its own dialog.
 
-## Development server
+The editor keeps each page's total rotation as one angle, combines quarter-turn
+orientation with a fine tilt, and emits only changed page rotations. Automatic
+skew detection and OCR remain the host application's responsibility.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Develop
 
-## Code scaffolding
+```sh
+npm ci
+npm run build:lib
+npm run test:lib
+npm run typecheck
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Showcase
 
-## Build
+Build the library and run the local demo with three sample scans:
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```sh
+npm run build:lib
+npm run start:showcase
+```
 
-## Running unit tests
+Open [http://localhost:4200](http://localhost:4200).
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+See the [library guide](projects/rotate-lib/README.md) for the public API,
+configuration, translations, CSS custom properties, and package instructions.
