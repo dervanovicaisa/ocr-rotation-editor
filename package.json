@@ -11,7 +11,6 @@
     "test:lib": "ng test angular-image-rotation --watch=false --browsers=ChromeHeadless",
     "typecheck": "tsc --noEmit -p projects/rotate-lib/tsconfig.lib.json"
   },
-  "private": true,
   "license": "MIT",
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
